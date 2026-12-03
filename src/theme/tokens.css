@@ -1,0 +1,70 @@
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-low: var(--color-surface-low);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-high: var(--color-surface-high);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-bright: var(--color-accent-bright);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-danger: var(--color-danger);
+  --color-danger-bright: var(--color-danger-bright);
+  --color-danger-deep: var(--color-danger-deep);
+  --color-danger-on: var(--color-danger-on);
+  --color-danger-light: var(--color-danger-light);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-amber: var(--color-amber);
+  --color-cyan: var(--color-cyan);
+  --color-border: var(--color-border);
+  --color-border-focus: var(--color-border-focus);
+}
+
+:root {
+  /* Palette */
+  --color-bg: #0d0e12;
+  --color-surface: #121317;
+  --color-surface-low: #1a1b20;
+  --color-surface-hover: #1f1f24;
+  --color-surface-elevated: #292a2e;
+  --color-surface-high: #343439;
+  --color-text: #e3e2e7;
+  --color-text-muted: #ad8885;
+  --color-accent: #05e777;
+  --color-accent-dim: rgba(5, 231, 119, 0.2);
+  --color-accent-bright: #7dffa2;
+  --color-accent-deep: #003918;
+  --color-danger: #d91e2a;
+  --color-danger-bright: #ffb3ad;
+  --color-danger-deep: #93000a;
+  --color-danger-on: #ffdad6;
+  --color-danger-light: #fff0ee;
+  --color-warning: #facc15;
+  --color-warning-soft: #fde68a;
+  --color-amber: #f59e0b;
+  --color-cyan: #87ceff;
+  --color-plasma-core: #00ff88;
+  --color-plasma-mid: #00d968;
+  --color-plasma-pale: #b8ffda;
+  --color-plasma-echo: #00e676;
+
+  /* Borders & outlines */
+  --color-border: #5c3f3d;
+  --color-border-focus: #05e777;
+
+  /* Shadows */
+  --shadow-panel: 0 24px 56px rgba(0, 0, 0, 0.82);
+  --shadow-glow-accent: 0 0 32px rgba(5, 231, 119, 0.16);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+
+  /* Layout */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+}

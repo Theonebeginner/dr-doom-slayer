@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Original >90 MB binaries split into <50 MB .partNNN chunks (restore via: node reassemble-parts.mjs)
+/Dr. Doom Slayer.exe
+/release/Dr. Doom Slayer.exe
+/release/win-unpacked/Dr. Doom Slayer.exe
+/release/win-unpacked/resources/app.asar

@@ -1,0 +1,259 @@
+.launch-stage {
+  position: relative;
+  width: 500px;
+  height: 220px;
+  max-width: 96vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  margin: -14px auto;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.launch-stage.is-hovered {
+  transform: scale(1.035);
+}
+
+.launch-stage.is-pressed {
+  transform: scale(0.985);
+}
+
+.launch-stage.is-launching {
+  filter: brightness(1.18);
+}
+
+@media (max-width: 560px) {
+  .launch-stage {
+    transform: scale(0.74);
+    margin: -34px auto;
+  }
+
+  .launch-stage.is-hovered {
+    transform: scale(0.77);
+  }
+
+  .launch-stage.is-pressed {
+    transform: scale(0.72);
+  }
+}
+
+.launch-backglow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 390px;
+  height: 112px;
+  transform: translate(-50%, -50%) rotate(-2.98deg) skewX(-19.44deg);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 255, 148, 0.38) 0%,
+    rgba(0, 224, 128, 0.16) 54%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.24s ease, filter 0.24s ease;
+}
+
+.launch-stage.is-hovered .launch-backglow {
+  opacity: 1;
+  filter: blur(22px);
+}
+
+.launch-wings-svg {
+  position: absolute;
+  inset: 0;
+  width: 500px;
+  height: 220px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.launch-frame-poly {
+  fill: none;
+  stroke: rgba(110, 255, 198, 0.92);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 148, 0.8));
+}
+
+.launch-wing {
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+
+.launch-wing--main {
+  fill: rgba(16, 255, 168, 0.28);
+  stroke: rgba(120, 255, 206, 0.96);
+  stroke-width: 1.35;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 148, 0.9));
+}
+
+.launch-wing--echo {
+  fill: rgba(0, 232, 138, 0.18);
+  stroke: rgba(52, 245, 168, 0.72);
+  stroke-width: 1.05;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 132, 0.65));
+}
+
+.launch-stage.is-hovered .launch-wing--main {
+  fill: rgba(110, 255, 204, 0.42);
+  stroke: #d1fae5;
+  filter: drop-shadow(0 0 12px rgba(52, 245, 168, 1));
+}
+
+.launch-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  height: 68px;
+  transform: translate(-50%, -50%) rotate(-2.98deg) skewX(-19.44deg);
+  padding: 0;
+  border: 1.5px solid rgba(52, 245, 168, 0.85);
+  border-radius: 3px;
+  background: linear-gradient(
+    158deg,
+    rgba(6, 54, 38, 0.88) 0%,
+    rgba(3, 30, 21, 0.94) 55%,
+    rgba(4, 42, 29, 0.9) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 24px rgba(0, 255, 148, 0.34),
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(185, 255, 224, 0.35),
+    inset 0 0 18px rgba(0, 255, 148, 0.18);
+  color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.launch-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.launch-stage.is-hovered .launch-btn {
+  border-color: rgba(167, 255, 224, 0.96);
+  background: linear-gradient(
+    158deg,
+    rgba(8, 68, 47, 0.92) 0%,
+    rgba(4, 38, 26, 0.96) 55%,
+    rgba(6, 56, 39, 0.92) 100%
+  );
+  box-shadow:
+    0 0 36px rgba(0, 255, 148, 0.52),
+    0 14px 32px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(220, 255, 240, 0.55),
+    inset 0 0 24px rgba(0, 255, 148, 0.28);
+}
+
+.launch-bracket {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(110, 255, 198, 0.95);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.launch-bracket--tl {
+  top: 5px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.launch-bracket--tr {
+  top: 5px;
+  right: 6px;
+  border-width: 2px 2px 0 0;
+}
+
+.launch-bracket--bl {
+  bottom: 5px;
+  left: 6px;
+  border-width: 0 0 2px 2px;
+}
+
+.launch-bracket--br {
+  bottom: 5px;
+  right: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+.launch-sheen {
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(167, 255, 224, 0.18) 49%,
+    rgba(255, 255, 255, 0.28) 51%,
+    transparent 64%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+  transition: transform 0.65s ease;
+}
+
+.launch-stage.is-hovered .launch-sheen {
+  transform: translateX(110%);
+}
+
+.launch-click-wave {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(167, 255, 224, 0.58) 0%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.45);
+  pointer-events: none;
+}
+
+.launch-stage.is-clicking .launch-click-wave {
+  animation: launch-pulse-wave 0.42s ease-out forwards;
+}
+
+@keyframes launch-pulse-wave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.launch-label {
+  position: relative;
+  z-index: 3;
+  transform: skewX(19.44deg);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 0 14px rgba(134, 255, 206, 0.78),
+    0 2px 8px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.launch-lightning-canvas {
+  position: absolute;
+  inset: 0;
+  width: 500px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 4;
+}

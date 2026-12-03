@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dr. Doom Slayer — Executive Briefing</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin:0; padding:0; background: var(--background, #0b0d12); color: var(--foreground, #e8eaf0); font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); line-height: 1.55; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 28px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted-foreground, #9aa3b2); margin-bottom: 28px; font-size: 15px; }
+  h2 { font-size: 18px; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border, #262b36); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--card, #141821); border: 1px solid var(--border, #262b36); border-radius: var(--radius, 10px); padding: 14px 16px; }
+  .card b { display:block; font-size: 22px; margin-bottom: 2px; }
+  .card span { color: var(--muted-foreground, #9aa3b2); font-size: 13px; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 5px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #262b36); }
+  th { color: var(--muted-foreground, #9aa3b2); font-weight: 600; }
+  .round { background: var(--card, #141821); border:1px solid var(--border,#262b36); border-radius: var(--radius,10px); padding: 12px 16px; margin: 10px 0; display:flex; gap:14px; align-items:baseline;}
+  .round .n { font-weight: 800; font-size: 18px; color: var(--primary, #7c9cff); min-width: 84px; }
+  .pill { display:inline-block; background: var(--accent-surface, #1c2333); color: var(--accent-foreground, #bcd0ff); border-radius: 999px; padding: 2px 10px; font-size: 12px; margin: 2px 4px 2px 0; }
+  .note { background: var(--card, #141821); border-left: 3px solid var(--primary, #7c9cff); padding: 12px 16px; border-radius: 8px; margin-top: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dr. Doom Slayer — Executive Briefing</h1>
+  <div class="sub">Webcam-controlled 3D arcade shooter · Electron + React + Three.js · Local-first, no servers required</div>
+
+  <h2>What it is</h2>
+  <p>A <b>finger-gun arcade shooter</b> played with nothing but a webcam. The player aims with their index finger and fires by dropping their thumb — no controller, no mouse. Powered by on-device MediaPipe hand tracking, rendered in real-time 3D (Three.js), and packaged as a single portable Windows executable.</p>
+
+  <div class="cards">
+    <div class="card"><b>0</b><span>Hardware needed beyond a webcam</span></div>
+    <div class="card"><b>5</b><span>Boss rounds, unique hero power each round</span></div>
+    <div class="card"><b>~9,000</b><span>Lines of game code across 111 modules</span></div>
+    <div class="card"><b>1-file</b><span>Portable .exe distribution (165 MB)</span></div>
+  </div>
+
+  <h2>The gauntlet</h2>
+  <div class="round"><span class="n">Round 1</span><span><b>Hulk</b> — seismic slam brute, ground-shockwave attacks</span></div>
+  <div class="round"><span class="n">Round 2</span><span><b>Loki</b> — trickster blasts + holographic echo clones</span></div>
+  <div class="round"><span class="n">Round 3</span><span><b>Doctor Strange</b> — arcane mandalas, portal projectiles</span></div>
+  <div class="round"><span class="n">Round 4</span><span><b>Scarlet Witch</b> — chaos-magic orb barrages</span></div>
+  <div class="round"><span class="n">Round 5</span><span><b>Doctor Doom</b> — final boss with Infinity-Gauntlet convergence</span></div>
+  <p style="font-size:14px">Player powers rotate per round: Thor (Odin Force) lightning, Iron Man Mark 85 repulsors, Captain Marvel photon beams, Thanos gauntlet blasts.</p>
+
+  <h2>Key features</h2>
+  <ul>
+    <li><b>Gesture gameplay</b> — point-to-aim, thumb-drop-to-fire, fist-to-recharge, palm-shield to deflect projectiles. Full keyboard fallback and accessibility mode (reduced motion, screen-reader labels, colorblind-safe palettes).</li>
+    <li><b>Articulated 3D bosses</b> — each GLB character model is auto-rigged with a 7-bone GPU skinning system (procedural walk cycles, lunges, slams, hit reactions, head tracking).</li>
+    <li><b>Quick-Draw Duel</b> — a 1v1 reaction-timing mini-game against each boss, tied to the Citadel Bell.</li>
+    <li><b>Dual-Wield Rift Mode</b> — two-handed simultaneous shooting, unlocked by defeating Doom.</li>
+    <li><b>Endless mode</b> — scaling waves beyond Round 5 for replay value.</li>
+    <li><b>"AAA game feel"</b> — hit-stop, trauma screen-shake, bloom post-processing, spatial 3D audio, impact shockwaves.</li>
+  </ul>
+
+  <h2>Architecture at a glance</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Role</th></tr>
+    <tr><td>Vision</td><td>MediaPipe Tasks-Vision (Web Worker)</td><td>Hand landmark tracking → gesture state machine with One-Euro smoothing</td></tr>
+    <tr><td>Game logic</td><td>Typed rules engine (pure functions)</td><td>Combat, boss AI, spawn presets, balance config — fully unit-tested</td></tr>
+    <tr><td>Rendering</td><td>Three.js + custom GLB rigging</td><td>Citadel cathedral scene, skinned bosses, pooled VFX, bloom post-FX</td></tr>
+    <tr><td>Audio</td><td>Custom spatial audio engine</td><td>Positional 3D sound, music sequencer, sound bank</td></tr>
+    <tr><td>UI</td><td>React 19 + Tailwind 4</td><td>Title screen, HUD, calibration, settings modals</td></tr>
+    <tr><td>Shipping</td><td>Vite + Electron builder</td><td>Single portable Windows executable</td></tr>
+  </table>
+
+  <h2>Why it matters</h2>
+  <ul>
+    <li><b>Demo-friendly:</b> instant "wow" — people play it by just standing in front of a webcam. Ideal for expo booths, pitch meetings, and kiosk installations.</li>
+    <li><b>Self-contained:</b> no accounts, no servers, no per-player cloud costs; runs offline.</li>
+    <li><b>Extensible:</b> the rigging + boss-builder pipeline means new characters are data, not rewrites — drop in a GLB, add a builder entry.</li>
+    <li><b>Clean IP strategy needed:</b> characters reference Marvel names, so a commercial release would require licensed assets or original characters (the pipeline is character-agnostic).</li>
+  </ul>
+
+  <h2>Status &amp; roadmap</h2>
+  <div class="note"><b>Current state:</b> playable end-to-end with all five rounds, packaged Windows build, test coverage on core rules, audio, gesture and rigging modules. In flight: upgraded character textures (Loki, Scarlet Witch, Doctor Strange, Hulk), smoother attack animations, and general game-feel polish.</div>
+  <div class="note" style="border-left-color: var(--success, #4ade80);"><b>Suggested next steps:</b> ① finalize visual polish pass ② replace/lock character assets for IP safety ③ user playtest round for difficulty tuning ④ demo kit (30-second looping attract-mode + one-page spec sheet).</div>
+</div>
+</body>
+</html>

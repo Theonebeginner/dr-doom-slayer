@@ -1,0 +1,5 @@
+{
+  "name": "Dr. Doom Slayer — Finger-Gun 3D Shooter",
+  "description": "A local webcam finger-gun and mouse 3D arcade shooter battling Hulk, Loki, Doctor Strange, Scarlet Witch, and Doctor Doom.",
+  "requestFramePermissions": ["camera"]
+}

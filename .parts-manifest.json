@@ -1,0 +1,54 @@
+{
+  "chunkSize": 47185920,
+  "files": [
+    {
+      "file": "Dr. Doom Slayer.exe",
+      "totalBytes": 165617827,
+      "sha256": "ebcdb63c84a35f1b638d947d225c445ae808583f9fd3ff2b2a1f5a6ac02f8dd8",
+      "chunkSize": 47185920,
+      "parts": [
+        "Dr. Doom Slayer.exe.part001",
+        "Dr. Doom Slayer.exe.part002",
+        "Dr. Doom Slayer.exe.part003",
+        "Dr. Doom Slayer.exe.part004"
+      ]
+    },
+    {
+      "file": "release/Dr. Doom Slayer.exe",
+      "totalBytes": 165617827,
+      "sha256": "ebcdb63c84a35f1b638d947d225c445ae808583f9fd3ff2b2a1f5a6ac02f8dd8",
+      "chunkSize": 47185920,
+      "parts": [
+        "release/Dr. Doom Slayer.exe.part001",
+        "release/Dr. Doom Slayer.exe.part002",
+        "release/Dr. Doom Slayer.exe.part003",
+        "release/Dr. Doom Slayer.exe.part004"
+      ]
+    },
+    {
+      "file": "release/win-unpacked/Dr. Doom Slayer.exe",
+      "totalBytes": 250417152,
+      "sha256": "87d095b95e2b4ede6ff5f8f1df7aeef1160c4b7a9d34457e188c2e713227024f",
+      "chunkSize": 47185920,
+      "parts": [
+        "release/win-unpacked/Dr. Doom Slayer.exe.part001",
+        "release/win-unpacked/Dr. Doom Slayer.exe.part002",
+        "release/win-unpacked/Dr. Doom Slayer.exe.part003",
+        "release/win-unpacked/Dr. Doom Slayer.exe.part004",
+        "release/win-unpacked/Dr. Doom Slayer.exe.part005",
+        "release/win-unpacked/Dr. Doom Slayer.exe.part006"
+      ]
+    },
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "totalBytes": 95391950,
+      "sha256": "efd1696ab0c523700f0ff862d725a5dddbe13767d489b668081a5020f46889c7",
+      "chunkSize": 47185920,
+      "parts": [
+        "release/win-unpacked/resources/app.asar.part001",
+        "release/win-unpacked/resources/app.asar.part002",
+        "release/win-unpacked/resources/app.asar.part003"
+      ]
+    }
+  ]
+}
